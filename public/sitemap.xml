@@ -1,53 +1,36 @@
 
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
   <url>
     <loc>https://the-maze-runner-nitin.onrender.com/</loc>
     <priority>1.0</priority>
-    <changefreq>weekly</changefreq>
   </url>
-
   <url>
     <loc>https://the-maze-runner-nitin.onrender.com/glade</loc>
     <priority>0.8</priority>
-    <changefreq>monthly</changefreq>
   </url>
-
   <url>
     <loc>https://the-maze-runner-nitin.onrender.com/maze</loc>
     <priority>0.8</priority>
-    <changefreq>monthly</changefreq>
   </url>
-
   <url>
     <loc>https://the-maze-runner-nitin.onrender.com/grievers</loc>
     <priority>0.8</priority>
-    <changefreq>monthly</changefreq>
   </url>
-
   <url>
     <loc>https://the-maze-runner-nitin.onrender.com/scorch</loc>
     <priority>0.8</priority>
-    <changefreq>monthly</changefreq>
   </url>
-
   <url>
     <loc>https://the-maze-runner-nitin.onrender.com/last-city</loc>
     <priority>0.8</priority>
-    <changefreq>monthly</changefreq>
   </url>
-
   <url>
     <loc>https://the-maze-runner-nitin.onrender.com/characters</loc>
     <priority>0.8</priority>
-    <changefreq>monthly</changefreq>
   </url>
-
   <url>
     <loc>https://the-maze-runner-nitin.onrender.com/locations</loc>
     <priority>0.8</priority>
-    <changefreq>monthly</changefreq>
   </url>
-
 </urlset>
