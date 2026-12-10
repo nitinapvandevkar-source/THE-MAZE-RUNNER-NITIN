@@ -2048,7 +2048,7 @@ body {
 }
 
 /* =========================================
-   ROUTE HEADINGS + DEEP OCEAN BLUE FOOTER
+   ALL ROUTER HEADINGS — BLOOD RED
 ========================================= */
 .world-page h1,
 .world-page h2,
@@ -2060,9 +2060,16 @@ body {
 .page-hero h2,
 .section-intro h2,
 .detail-panel h2,
-.not-found h1 {
-  color: #555b62 !important;
-  text-shadow: 0 2px 8px #000b;
+.not-found h1,
+.hero-content h1,
+.hero-content h2,
+.tile-title,
+.home-world-card .home-card-copy b,
+.home-character-heading h2 {
+  color: #a7192d !important;
+  text-shadow:
+    0 2px 10px #000d,
+    0 0 14px #a7192d35;
 }
 
 /* Keep the intro and main homepage movie title treatment untouched. */
@@ -2084,49 +2091,149 @@ body {
   color: #718796 !important;
 }
 
-/* =========================================
-   FINAL REQUEST: BLOOD-RED HEADINGS + BLACK FOOTER
-========================================= */
-.world-page h1,
-.world-page h2,
-.world-page h3,
-.content-page h1,
-.content-page h2,
-.content-page h3,
-.page-hero h1,
-.page-hero h2,
-.section-intro h2,
-.detail-panel h2,
-.not-found h1,
-.intro-title h1 {
-  color: #c51d2a !important;
-  -webkit-text-fill-color: #c51d2a !important;
-  background: none !important;
-  -webkit-background-clip: border-box !important;
-  -webkit-text-stroke: 0 !important;
-  text-shadow:
-    0 2px 10px #000c,
-    0 0 18px #8f101b55 !important;
+/* INTRO SKIP CONTROL — visible while the video is playing */
+.skip-intro-button {
+  position: absolute;
+  z-index: 20;
+  right: clamp(18px, 4vw, 58px);
+  bottom: clamp(22px, 4vh, 42px);
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 13px 18px;
+  border: 1px solid #a7192d;
+  background: rgba(5, 5, 5, 0.82);
+  color: #eeeeee;
+  font-family: Cinzel, serif;
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+.skip-intro-button:hover {
+  background: #a7192d;
+  border-color: #c3263b;
+  transform: translateY(-2px);
+}
+.skip-intro-button span {
+  color: #c3263b;
+}
+.skip-intro-button:hover span {
+  color: #ffffff;
+}
+@media (max-width: 600px) {
+  .skip-intro-button {
+    right: 16px;
+    bottom: 18px;
+    padding: 11px 14px;
+    font-size: 0.58rem;
+  }
 }
 
+/* Pure-black title card with gothic-grey lettering before the 01:45 video segment. */
+.intro-prelude {
+  background: #000 !important;
+}
+
+.intro-opening-phrase {
+  position: absolute;
+  z-index: 30;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #a7192d;
+  font-family:
+    "Cinzel Decorative", Cinzel, "Old English Text MT", Georgia, serif;
+  font-size: clamp(2.4rem, 8vw, 7.4rem);
+  font-weight: 900;
+  letter-spacing: 0.055em;
+  line-height: 1.05;
+  text-align: center;
+  text-transform: uppercase;
+  background: #000;
+  text-shadow:
+    0 2px 3px #000,
+    0 0 22px #a7192d55;
+  -webkit-text-stroke: 0.35px #6f0e1c;
+  animation: maze-opening-fade 2.6s ease-in-out forwards;
+  pointer-events: none;
+}
+
+@keyframes maze-opening-fade {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+    filter: blur(5px);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+  68% {
+    opacity: 1;
+    transform: scale(1.015);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.045);
+    filter: blur(4px);
+  }
+}
+
+/* The Sailor Song control belongs to the main site, never the intro screen. */
+body:has(.intro-screen) .music-control {
+  display: none !important;
+}
+
+/* Once the cinematic sequence is launched, keep the screen to the title card/video and Skip Intro only. */
+.intro-prelude .intro-title,
+.intro-transitioning .intro-title {
+  display: none !important;
+}
+
+/* FINAL FOOTER: solid black with only the WCKD heading in dark ocean blue. */
 .site-footer {
-  background: #050505 !important;
+  background: #000000 !important;
   border-top: 1px solid #777777 !important;
   box-shadow: none !important;
 }
-
 .site-footer h2 {
-  color: #174b68 !important;
-  -webkit-text-fill-color: #174b68 !important;
-  background: none !important;
-  -webkit-text-stroke: 0 !important;
-  text-shadow: 0 2px 8px #000 !important;
+  color: #123b55 !important;
 }
-
-.site-footer p {
-  color: #9a9a9a !important;
-}
-
+.site-footer p,
 .site-footer span {
-  color: #777777 !important;
+  color: #9aabb7 !important;
+}
+
+/* Poster cards stay clean: no numbered overlays or watermark labels. */
+.image-tile .home-card-number,
+.image-tile .tile-number,
+.image-tile .number-watermark {
+  display: none !important;
+}
+
+/* FIX: keep home-bg hidden between the opening phrase and intro video. */
+.intro-prelude .intro-background,
+.intro-transitioning .intro-background {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* Reveal the video immediately; never fade the home image through it. */
+.intro-transitioning .intro-video {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition: none !important;
+}
+
+/* The prelude remains pure black right through the phrase fade-out. */
+.intro-prelude {
+  background: #000 !important;
 }

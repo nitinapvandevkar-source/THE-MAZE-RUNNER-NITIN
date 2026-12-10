@@ -104,31 +104,31 @@ const worlds = [
 const characterProfiles = {
   thomas: [
     "Thomas",
-    "The newcomer who refuses to accept the rules. Curious, determined and driven to uncover the truth behind the Maze. Across the trilogy, he becomes central to WCKD’s experiments and leads the fight for freedom.",
+    "The newcomer who refuses to accept the rules. Curious, determined and driven to uncover the truth behind the Maze.",
   ],
   teresa: [
     "Teresa",
-    "The only girl to arrive in the Glade for a long time. Her connection to the Maze and Thomas makes her arrival change everything. Her story continues through The Scorch Trials and The Death Cure, where loyalty and difficult choices become central.",
+    "The only girl to arrive in the Glade for a long time. Her connection to the Maze and Thomas makes her arrival change everything.",
   ],
   newt: [
     "Newt",
-    "A thoughtful and steady Glader who helps hold the group together. He often becomes the voice of reason when fear takes over. His loyalty to the Gladers remains a defining part of the first film and the trials that follow.",
+    "A thoughtful and steady Glader who helps hold the group together. He often becomes the voice of reason when fear takes over.",
   ],
   minho: [
     "Minho",
-    "The Keeper of the Runners. Fast-thinking, fearless and experienced, he knows the Maze better than almost anyone. His experience as a Runner makes him essential to the escape and the dangerous journey through the Scorch.",
+    "The Keeper of the Runners. Fast-thinking, fearless and experienced, he knows the Maze better than almost anyone.",
   ],
   alby: [
     "Alby",
-    "The first leader of the Gladers. He protects the community and insists that its rules are followed for everyone's survival. His leadership establishes the rules and routines that shape life in the Glade in the first film.",
+    "The first leader of the Gladers. He protects the community and insists that its rules are followed for everyone's survival.",
   ],
   gally: [
     "Gally",
-    "A strong-willed Glader who believes order is the only way to survive. His distrust of change puts him at odds with Thomas. His role challenges the group’s trust as the mystery of the Maze begins to unravel.",
+    "A strong-willed Glader who believes order is the only way to survive. His distrust of change puts him at odds with Thomas.",
   ],
   chuck: [
     "Chuck",
-    "A younger Glader who becomes one of Thomas's first friends. His warmth brings humanity to a harsh environment. His friendship with Thomas gives the Glade an important sense of family in the first film.",
+    "A younger Glader who becomes one of Thomas's first friends. His warmth brings humanity to a harsh environment.",
   ],
   frypan: [
     "Frypan",
@@ -136,15 +136,15 @@ const characterProfiles = {
   ],
   brenda: [
     "Brenda",
-    "A resourceful survivor Thomas meets in the Scorch. Tough and quick-thinking, she knows how to adapt to a dangerous world. She becomes an important ally during the events of The Scorch Trials and The Death Cure.",
+    "A resourceful survivor Thomas meets in the Scorch. Tough and quick-thinking, she knows how to adapt to a dangerous world.",
   ],
   jorge: [
     "Jorge",
-    "A hardened survivor and leader in the Scorch. He is cautious, capable and not easily impressed. He helps guide the survivors through the Scorch and becomes a key ally in their struggle against WCKD.",
+    "A hardened survivor and leader in the Scorch. He is cautious, capable and not easily impressed.",
   ],
   ava: [
     "Ava Paige",
-    "A senior figure connected to WCKD. Her decisions shape the experiments and the fate of the survivors. She is a major authority figure behind the trials and the search for a cure throughout the film series.",
+    "A senior figure connected to WCKD. Her decisions shape the experiments and the fate of the survivors.",
   ],
   default: [
     "Glader",
@@ -153,41 +153,6 @@ const characterProfiles = {
 };
 
 const normalise = (name) => name.toLowerCase().replace(/[^a-z]/g, "");
-
-const archiveImageDescription = (folder, file, title) => {
-  const cleanName = file
-    .replace(/[-_]/g, " ")
-    .replace(/\b\w/g, (c) => c.toUpperCase());
-  const key = normalise(file);
-  const specific = {
-    lastcitymain:
-      "A defining view of the Last City, the heavily fortified centre of WCKD's power. Its imposing scale reflects the control and inequality at the heart of the final chapter.",
-    lastcityskyline:
-      "The skyline presents the Last City as a symbol of order and security, while the story reveals the cost of the world WCKD is trying to preserve.",
-    lastcitywckd:
-      "A glimpse of WCKD's influence in the Last City, where scientific ambition, authority and the search for a cure shape the fate of the survivors.",
-    lastcityfinal:
-      "A visual from the saga's final chapter, The Death Cure, as Thomas and his allies confront WCKD and fight for a future beyond the walls.",
-    lastcitystreets:
-      "The streets of the Last City form the setting for the final conflict, where the resistance moves through a city divided by privilege and fear.",
-    lastcitywalls:
-      "The city's barriers represent the separation between those protected inside and the people left to struggle outside.",
-  };
-  if (specific[key]) return specific[key];
-  const descriptions = {
-    glade: `This ${cleanName} image belongs to the Glade, the enclosed settlement where the Gladers build a community while trying to understand the Maze. In The Maze Runner (2014), the Glade is both their home and the starting point of their escape.`,
-    maze: `This ${cleanName} frame explores the shifting stone labyrinth surrounding the Glade. The Maze is the central mystery of The Maze Runner (2014), testing the Runners' memory, teamwork and courage as they search for a way out.`,
-    grievers: `This ${cleanName} image connects to the Grievers, the terrifying creatures that patrol the Maze after dark. Their presence raises the stakes for the Gladers and makes every expedition beyond the walls dangerous.`,
-    scorch: `This ${cleanName} image comes from the Scorch, the harsh and devastated landscape explored in Maze Runner: The Scorch Trials (2015). Beyond the Maze, the survivors face new threats, uncertainty and the truth about the world outside.`,
-    "last-city": `This ${cleanName} image belongs to the Last City, the setting of Maze Runner: The Death Cure (2018). It reflects the final struggle against WCKD and the survivors' fight to choose their own future.`,
-    locations: `This location appears within the wider Maze Runner universe. Its environment helps establish the scale of the world beyond the Glade and the journey the survivors undertake across the three films.`,
-    posters: `This poster or promotional image represents the Maze Runner film saga, from the mystery of the Maze to the final confrontation in The Death Cure.`,
-  };
-  return (
-    descriptions[folder] ||
-    `A visual archive entry titled ${cleanName}. This image is part of ${title || "the Maze Runner universe"} and captures another detail of the world, its characters and their struggle to survive.`
-  );
-};
 
 const getProfile = (file) => {
   const key = normalise(file);
@@ -245,7 +210,7 @@ function GlobalMusic({ audioRef, playing, onToggle }) {
         aria-label={playing ? "Pause Sailor Song" : "Play Sailor Song"}
       >
         <span className="music-control-dot" />
-        <span>{playing ? "MUSIC OFF" : "MUSIC ON"}</span>
+        <span>{playing ? "MUSIC ON" : "MUSIC OFF"}</span>
       </button>
     </>
   );
@@ -261,6 +226,7 @@ function Header() {
     ["/last-city", "Last City"],
     ["/characters", "Characters"],
     ["/locations", "Locations"],
+    ["/posters", "Posters"],
   ];
 
   return (
@@ -359,9 +325,7 @@ function ImageGallery({ items, onSelect, label = "VISUAL ARCHIVE" }) {
 }
 
 function WorldPage({ world }) {
-  const location = useLocation();
   const [selected, setSelected] = useState(null);
-  useEffect(() => setSelected(null), [location.pathname]);
   const folderItems = byFolder(world.folder);
   const items =
     world.folder === "last-city"
@@ -374,11 +338,7 @@ function WorldPage({ world }) {
   const detail = selected && {
     item: selected.item,
     title: selected.item.file.replace(/[-_]/g, " "),
-    description: archiveImageDescription(
-      world.folder,
-      selected.item.file,
-      world.title,
-    ),
+    description: `A visual fragment from ${world.title}. Explore the image and its atmosphere as part of this chapter of the Maze Runner universe.`,
   };
 
   return (
@@ -433,9 +393,7 @@ function WorldPage({ world }) {
 }
 
 function CharactersPage() {
-  const location = useLocation();
   const [selected, setSelected] = useState(null);
-  useEffect(() => setSelected(null), [location.pathname]);
   const items = orderedCharacters();
   const profile = selected ? getProfile(selected.item.file) : null;
 
@@ -503,10 +461,34 @@ function PageHero({ eyebrow, title, description, image }) {
 }
 
 function CollectionPage({ folder, title, eyebrow, description }) {
-  const location = useLocation();
   const [selected, setSelected] = useState(null);
-  useEffect(() => setSelected(null), [location.pathname]);
-  const items = byFolder(folder);
+  const folderItems = byFolder(folder);
+  // Keep the movie posters in saga order, regardless of filename sorting.
+  const posterOrder = ["maze-runner", "scorch-trials", "death-cure"];
+  const items =
+    folder === "posters"
+      ? posterOrder
+          .map((movie) =>
+            folderItems.find((item) => {
+              const file = normalise(item.file);
+              return (
+                file === normalise(movie) || file.includes(normalise(movie))
+              );
+            }),
+          )
+          .filter(Boolean)
+          .concat(
+            folderItems.filter(
+              (item) =>
+                !posterOrder.some((movie) => {
+                  const file = normalise(item.file);
+                  return (
+                    file === normalise(movie) || file.includes(normalise(movie))
+                  );
+                }),
+            ),
+          )
+      : folderItems;
 
   return (
     <main className="content-page theme-glade">
@@ -533,11 +515,7 @@ function CollectionPage({ folder, title, eyebrow, description }) {
       <ImageDetail
         item={selected?.item}
         title={selected?.item.file.replace(/[-_]/g, " ")}
-        description={
-          selected
-            ? archiveImageDescription(folder, selected.item.file, title)
-            : ""
-        }
+        description={`An archived visual from ${title}. A piece of the world beyond the Maze.`}
         category={eyebrow}
         onClose={() => setSelected(null)}
       />
@@ -558,10 +536,16 @@ function HomePage({ onPrepareMusic, onIntroFinished }) {
   const featuredCharacters = orderedCharacters().slice(0, 6);
 
   const finishIntro = () => {
+    const video = videoRef.current;
+    if (video) video.pause();
     sessionStorage.setItem(INTRO_KEY, "true");
     setPhase("home");
-    // Start Sailor Song only after the intro video has completely finished.
+    // Start Sailor Song only after the intro video has finished or was skipped.
     onIntroFinished?.();
+  };
+
+  const skipIntro = () => {
+    finishIntro();
   };
 
   const enterWorld = async () => {
@@ -575,12 +559,40 @@ function HomePage({ onPrepareMusic, onIntroFinished }) {
       // It will be reset to the beginning and made audible when the video ends.
       await onPrepareMusic?.();
 
-      // Play the intro with its original audio first.
+      // Load the video's metadata BEFORE the title card, so there is no
+      // black-screen pause after the phrase fades away.
       video.pause();
-      video.currentTime = 0;
       video.muted = false;
       video.volume = 1;
+      if (video.readyState < 1) {
+        await new Promise((resolve, reject) => {
+          const onLoaded = () => {
+            cleanup();
+            resolve();
+          };
+          const onError = () => {
+            cleanup();
+            reject(new Error("Intro video metadata could not be loaded."));
+          };
+          const cleanup = () => {
+            video.removeEventListener("loadedmetadata", onLoaded);
+            video.removeEventListener("error", onError);
+          };
+          video.addEventListener("loadedmetadata", onLoaded, { once: true });
+          video.addEventListener("error", onError, { once: true });
+        });
+      }
+      if (!videoRef.current || sessionStorage.getItem(INTRO_KEY) === "true")
+        return;
 
+      // Start the title-card fade only after the video is ready to play.
+      setPhase("prelude");
+      await new Promise((resolve) => window.setTimeout(resolve, 2600));
+      if (!videoRef.current || sessionStorage.getItem(INTRO_KEY) === "true")
+        return;
+
+      // Seek and play immediately as the black title card finishes fading.
+      video.currentTime = 105;
       setPhase("transitioning");
       await video.play();
     } catch (error) {
@@ -609,6 +621,12 @@ function HomePage({ onPrepareMusic, onIntroFinished }) {
 
           <div className="intro-vignette" />
 
+          {phase === "prelude" && (
+            <div className="intro-opening-phrase" aria-live="polite">
+              HERE IT ALL BEGAN
+            </div>
+          )}
+
           <div className="intro-title">
             <span className="eyebrow">WCKD IS WATCHING</span>
             <h1>THE MAZE RUNNER</h1>
@@ -629,6 +647,12 @@ function HomePage({ onPrepareMusic, onIntroFinished }) {
               ENTER THE WORLD <span>↗</span>
             </button>
           </div>
+
+          {(phase === "prelude" || phase === "transitioning") && (
+            <button className="skip-intro-button" onClick={skipIntro}>
+              SKIP INTRO <span>↗</span>
+            </button>
+          )}
 
           <div className="hero-foot">
             <span>THE BOX IS RISING</span>
