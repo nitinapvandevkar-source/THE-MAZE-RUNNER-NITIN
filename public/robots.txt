@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://the-maze-runner-nitin.onrender.com/sitemap.xml
