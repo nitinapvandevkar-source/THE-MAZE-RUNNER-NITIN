@@ -59,6 +59,8 @@ const worlds = [
     folder: "glade",
     title: "The Glade",
     kicker: "A fragile sanctuary inside impossible walls",
+    cardDescription:
+      "Inside the towering Maze walls, the Gladers turn an open patch of land into a fragile community. Their routines offer a sense of safety, but every sunrise reminds them that the way out is still unknown.",
     description:
       "A green refuge hidden at the centre of the Maze. The Gladers have built a life here, but the towering walls make one truth impossible to forget: this place is a prison as much as it is a home.",
     theme: "glade",
@@ -68,6 +70,8 @@ const worlds = [
     folder: "maze",
     title: "The Maze",
     kicker: "The walls move. The rules change.",
+    cardDescription:
+      "The stone corridors rearrange themselves beyond the Glade, turning every expedition into a race against time. The Runners search for patterns in the moving walls while hoping to uncover an exit that has never stayed in one place.",
     description:
       "An immense stone labyrinth surrounds the Glade. Every passage is a puzzle, every closing gate a warning, and every expedition a test of courage and trust.",
     theme: "maze",
@@ -77,6 +81,8 @@ const worlds = [
     folder: "grievers",
     title: "The Grievers",
     kicker: "Something hunts beyond the walls",
+    cardDescription:
+      "When darkness falls, the Grievers emerge from the Maze and make the outer corridors terrifyingly unpredictable. Their presence is a constant reminder that the Gladers are not alone inside the walls.",
     description:
       "Nightmarish biomechanical creatures roam the Maze. Their arrival turns the familiar corridors into a place of fear and makes every second outside the Glade matter.",
     theme: "grievers",
@@ -86,6 +92,8 @@ const worlds = [
     folder: "scorch",
     title: "The Scorch",
     kicker: "Beyond the Maze, the world is broken",
+    cardDescription:
+      "Beyond the Maze lies a sun-scorched landscape of abandoned places and unfamiliar threats. The survivors must cross the Scorch, face the effects of the Flare, and decide whom they can trust.",
     description:
       "A brutal wasteland of heat, dust and ruined places. The survivors must navigate a world where the dangers are no longer confined by stone walls.",
     theme: "scorch",
@@ -95,11 +103,225 @@ const worlds = [
     folder: "last-city",
     title: "The Last City",
     kicker: "The final stand for humanity",
+    cardDescription:
+      "Behind the Last City's fortified walls, WCKD holds power while the outside world continues to suffer. Thomas and his friends push toward the heart of the organisation for answers, freedom, and a chance to change humanity's future.",
     description:
       "A fortress of power and division. The last stage of the journey and the final stand for humanity.",
     theme: "last-city",
   },
 ];
+
+function worldImageDescription(world, item) {
+  const file = normalise(item.file);
+  const displayName = item.file.replace(/[-_]/g, " ").trim();
+  const subject = displayName.charAt(0).toUpperCase() + displayName.slice(1);
+
+  const descriptions = {
+    glade: [
+      [
+        /(homestead|settlement|camp|village)/,
+        "The Gladers shape this settlement into a place of routine and belonging, even though the Maze surrounds them on every side.",
+      ],
+      [
+        /(box|elevator|lift)/,
+        "The Box rises into the Glade carrying a new arrival and another mystery about the world beyond the walls.",
+      ],
+      [
+        /(runner|running|minho)/,
+        "The Runners prepare for another dangerous expedition, relying on memory, speed, and teamwork to read the Maze before its gates close.",
+      ],
+      [
+        /(garden|field|farm|crop)/,
+        "The cultivated ground shows how the Gladers make use of the little space they have, building a working community inside their prison.",
+      ],
+      [
+        /(hut|house|shelter|wood)/,
+        "The shelters of the Glade give the survivors a fragile sense of home in a place designed to keep them contained.",
+      ],
+      [
+        /(group|glader|thomas|newt|alby|chuck)/,
+        "The people gathered here are the heart of the Glade: a community held together by shared rules, difficult choices, and the hope of escape.",
+      ],
+    ],
+    maze: [
+      [
+        /(gate|door|entrance|opening)/,
+        "The Maze gates mark the narrow boundary between the Gladers' refuge and the shifting corridors where every delay can become dangerous.",
+      ],
+      [
+        /(map|pattern|route|plan)/,
+        "This record reflects the Runners' attempt to turn repeated journeys into a map of the Maze's changing structure.",
+      ],
+      [
+        /(wall|stone|corridor|passage)/,
+        "The towering stone passages make the Maze feel endless, hiding turns and routes that can change before the Runners return.",
+      ],
+      [
+        /(aerial|overhead|top|wide)/,
+        "Seen from above, the scale of the labyrinth becomes clear: a vast puzzle of walls that keeps the Glade cut off from the outside world.",
+      ],
+      [
+        /(runner|minho|thomas)/,
+        "A Runner ventures into the labyrinth to study its layout and search for a route that could lead the Gladers beyond the walls.",
+      ],
+    ],
+    grievers: [
+      [
+        /(close|face|head|detail)/,
+        "The close view reveals the Griever's unsettling mechanical form, a creature built to make the Maze's night hours especially dangerous.",
+      ],
+      [
+        /(sting|needle|tail|claw)/,
+        "The Griever's weapons make even a brief encounter a serious threat, turning a routine run into a desperate fight to get back to safety.",
+      ],
+      [
+        /(night|dark|shadow)/,
+        "The darkness is when the Grievers become most feared, forcing the Gladers to reach the safety of the Glade before the gates shut.",
+      ],
+      [
+        /(attack|fight|chase|battle)/,
+        "This moment captures the danger of meeting a Griever in the Maze, where quick decisions can mean the difference between escape and capture.",
+      ],
+      [
+        /(maze|corridor|wall)/,
+        "Against the Maze's stone corridors, the Griever becomes a constant reminder that the labyrinth is more than a puzzle to solve.",
+      ],
+    ],
+    scorch: [
+      [
+        /(city|ruin|building|street|urban)/,
+        "The abandoned structures of the Scorch show what remains of civilisation after the Flare devastated the world beyond the Maze.",
+      ],
+      [
+        /(crank|infect|flare)/,
+        "The Cranks reveal the human cost of the Flare, making the survivors' journey through the Scorch as much about trust as survival.",
+      ],
+      [
+        /(desert|sand|scorch|wasteland|dune)/,
+        "The exposed wasteland offers little shelter from the heat, leaving the group to cross open ground while searching for their next safe place.",
+      ],
+      [
+        /(storm|lightning|weather)/,
+        "The violent conditions make the Scorch itself an obstacle, testing the survivors before they even reach their next destination.",
+      ],
+      [
+        /(tunnel|underground|subway)/,
+        "The underground route offers a brief break from the open wasteland, but the darkness brings its own uncertainty and danger.",
+      ],
+      [
+        /(mountain|cliff|rock)/,
+        "The rough terrain forces the group to find a way through the remains of a broken landscape with few reliable paths ahead.",
+      ],
+    ],
+    "last-city": [
+      [
+        /(wckd|wicked|lab|facility)/,
+        "WCKD's facilities represent the organisation's attempt to control the crisis and find a cure, even as its methods divide the survivors.",
+      ],
+      [
+        /(skyline|tower|skyscraper|main)/,
+        "The Last City's skyline presents a protected stronghold rising above a world in collapse, with safety and control concentrated behind its walls.",
+      ],
+      [
+        /(street|road|district|city)/,
+        "The city's streets reveal the divide between those protected inside the stronghold and the people left struggling beyond it.",
+      ],
+      [
+        /(wall|barrier|gate|fortress)/,
+        "The fortified barriers keep the Last City isolated and turn the final conflict into a fight over who gets to decide humanity's future.",
+      ],
+      [
+        /(final|battle|thomas|rescue)/,
+        "The final confrontation brings Thomas and his allies closer to WCKD's centre of power and the truth behind its experiments.",
+      ],
+      [
+        /(lab|cure|research)/,
+        "Inside WCKD's research world, the search for a cure raises difficult questions about sacrifice, consent, and the value of every life.",
+      ],
+    ],
+  };
+
+  const rules = descriptions[world.path] || [];
+  const match = rules.find(([pattern]) => pattern.test(file));
+  if (match) {
+    return `${match[1]} This particular frame is catalogued as “${subject}” in the visual archive.`;
+  }
+
+  const fallbackByWorld = {
+    glade: `The ${subject} frame focuses on daily life inside the Glade, where the survivors try to protect their community while the Maze keeps their escape uncertain.`,
+    maze: `The ${subject} frame belongs to the Runners' search for a pattern in the Maze, a shifting labyrinth that keeps changing the route ahead.`,
+    grievers: `The ${subject} frame documents another part of the Griever threat, showing why the Gladers fear the Maze after its gates close for the night.`,
+    scorch: `The ${subject} frame captures a stage of the journey across the Scorch, where the survivors face the wreckage and dangers left by the Flare.`,
+    "last-city": `The ${subject} frame explores the Last City, where WCKD's power and the survivors' fight for freedom meet in the saga's final chapter.`,
+  };
+  const fallback =
+    fallbackByWorld[world.path] ||
+    `This ${subject} archive frame records a distinct moment from ${world.title} in the Maze Runner films.`;
+  return `${fallback} The selected image is filed under “${subject}”.`;
+}
+
+function collectionImageDescription(folder, item, index = 0) {
+  const key = normalise(item.file);
+  const displayName = item.file.replace(/[-_]/g, " ").trim();
+  const subject = displayName.charAt(0).toUpperCase() + displayName.slice(1);
+
+  if (folder === "posters") {
+    if (/(scorch|trials)/.test(key))
+      return "The Scorch Trials poster marks the next chapter, as Thomas and the Gladers leave the Maze behind and discover that the world outside is no safer.";
+    if (/(deathcure|death|cure|last)/.test(key))
+      return "The Death Cure poster represents the final chapter, bringing Thomas's struggle against WCKD and the search for a future to a conclusion.";
+    if (/(maze|runner|first)/.test(key))
+      return "The original Maze Runner poster introduces the Glade, the towering walls, and Thomas's first attempt to uncover why the boys were imprisoned.";
+    return `This ${subject} poster belongs to the film collection and preserves a visual piece of the Maze Runner saga's story and atmosphere.`;
+  }
+
+  const locationRules = [
+    [
+      /(glade|clearing|homestead)/,
+      "The Glade is the enclosed clearing where the boys establish their first community and begin searching for a way through the Maze.",
+    ],
+    [
+      /(maze|labyrinth|corridor|wall)/,
+      "The Maze is a shifting network of stone corridors whose changing layout keeps the Glade isolated and challenges every Runner.",
+    ],
+    [
+      /(scorch|desert|wasteland|sand)/,
+      "The Scorch is a vast, exposed wasteland where heat, ruins, and the effects of the Flare shape the survivors' route.",
+    ],
+    [
+      /(lastcity|last|city|district|downtown)/,
+      "The Last City is a fortified centre of power and one of the final major settings in the struggle against WCKD.",
+    ],
+    [
+      /(mountain|cliff|ridge)/,
+      "The rugged high ground offers a different view of the broken world and the difficult routes the survivors must navigate.",
+    ],
+    [
+      /(facility|lab|wckd|headquarters)/,
+      "This WCKD location connects the survivors' journey to the organisation's experiments and its search for a Flare cure.",
+    ],
+    [
+      /(tunnel|subway|station|underground)/,
+      "The underground passages provide a route through the damaged world, but their enclosed spaces leave the group with limited visibility and few exits.",
+    ],
+    [
+      /(safe|haven|camp|settlement)/,
+      "This refuge offers the possibility of shelter in a world where safe places are rare and trust is difficult to earn.",
+    ],
+  ];
+  const match = locationRules.find(([pattern]) => pattern.test(key));
+  if (match) {
+    return `${match[1]} This specific view is filed in the archive as “${subject}”.`;
+  }
+
+  const locationPerspectives = [
+    `The ${subject} location adds another stop to the survivors' route, showing how far their world extends beyond the original Glade.`,
+    `This view of ${displayName} places the setting within the wider journey from the Maze to the conflict surrounding WCKD.`,
+    `The ${subject} record highlights a different environment the characters must understand before they can decide where to go next.`,
+    `As part of the locations archive, ${displayName} helps trace the changing landscape and growing stakes across the film series.`,
+  ];
+  return locationPerspectives[index % locationPerspectives.length];
+}
 
 const characterProfiles = {
   thomas: [
@@ -210,7 +432,7 @@ function GlobalMusic({ audioRef, playing, onToggle }) {
         aria-label={playing ? "Pause Sailor Song" : "Play Sailor Song"}
       >
         <span className="music-control-dot" />
-        <span>{playing ? "MUSIC ON" : "MUSIC OFF"}</span>
+        <span>{playing ? "MUSIC OFF" : "MUSIC ON"}</span>
       </button>
     </>
   );
@@ -258,7 +480,7 @@ function ImageDetail({ item, title, description, category, onClose }) {
     if (item && panelRef.current) {
       panelRef.current.scrollIntoView({
         behavior: "smooth",
-        block: "end",
+        block: "start",
       });
     }
   }, [item]);
@@ -293,7 +515,12 @@ function ImageDetail({ item, title, description, category, onClose }) {
   );
 }
 
-function ImageGallery({ items, onSelect, label = "VISUAL ARCHIVE" }) {
+function ImageGallery({
+  items,
+  onSelect,
+  label = "VISUAL ARCHIVE",
+  descriptionFor,
+}) {
   if (!items.length) {
     return (
       <p className="empty-state">No images found in this asset folder yet.</p>
@@ -338,7 +565,7 @@ function WorldPage({ world }) {
   const detail = selected && {
     item: selected.item,
     title: selected.item.file.replace(/[-_]/g, " "),
-    description: `A visual fragment from ${world.title}. Explore the image and its atmosphere as part of this chapter of the Maze Runner universe.`,
+    description: worldImageDescription(world, selected.item),
   };
 
   return (
@@ -378,6 +605,8 @@ function WorldPage({ world }) {
         <ImageGallery
           items={items}
           onSelect={(item) => setSelected({ item })}
+          label={`${world.title.toUpperCase()} ARCHIVE`}
+          descriptionFor={(item) => worldImageDescription(world, item)}
         />
       </section>
 
@@ -425,9 +654,9 @@ function CharactersPage() {
               >
                 <img src={item.src} alt={data[0]} loading="lazy" />
                 <span className="tile-shade" />
-                <span className="tile-meta">CHARACTER DOSSIER</span>
+                <span className="tile-meta">CHARACTER PROFILE</span>
                 <span className="tile-title">{data[0]}</span>
-                <span className="tile-open">OPEN DOSSIER ↗</span>
+                <span className="tile-open">VIEW PROFILE ↗</span>
               </button>
             );
           })}
@@ -509,13 +738,29 @@ function CollectionPage({ folder, title, eyebrow, description }) {
         <ImageGallery
           items={items}
           onSelect={(item) => setSelected({ item })}
+          label={folder === "posters" ? "MOVIE POSTER" : "LOCATION ARCHIVE"}
+          descriptionFor={(item) =>
+            collectionImageDescription(
+              folder,
+              item,
+              items.findIndex((entry) => entry.path === item.path),
+            )
+          }
         />
       </section>
 
       <ImageDetail
         item={selected?.item}
         title={selected?.item.file.replace(/[-_]/g, " ")}
-        description={`An archived visual from ${title}. A piece of the world beyond the Maze.`}
+        description={
+          selected
+            ? collectionImageDescription(
+                folder,
+                selected.item,
+                items.findIndex((entry) => entry.path === selected.item.path),
+              )
+            : ""
+        }
         category={eyebrow}
         onClose={() => setSelected(null)}
       />
@@ -623,7 +868,7 @@ function HomePage({ onPrepareMusic, onIntroFinished }) {
 
           {phase === "prelude" && (
             <div className="intro-opening-phrase" aria-live="polite">
-              HERE IT ALL BEGAN
+              WHERE IT ALL BEGAN!
             </div>
           )}
 
@@ -720,6 +965,9 @@ function HomePage({ onPrepareMusic, onIntroFinished }) {
                     <span className="home-card-copy">
                       <b>{world.title}</b>
                       <small>{world.kicker}</small>
+                      <span className="home-card-description">
+                        {world.cardDescription}
+                      </span>
                     </span>
 
                     <span className="home-card-arrow">›</span>
@@ -748,7 +996,9 @@ function HomePage({ onPrepareMusic, onIntroFinished }) {
                     >
                       <img src={item.src} alt={data[0]} loading="lazy" />
                       <span className="home-character-shade" />
-                      <b>{data[0]}</b>
+                      <span className="home-character-copy">
+                        <b>{data[0]}</b>
+                      </span>
                       <small>CHARACTER DOSSIER</small>
                     </Link>
                   );
@@ -868,7 +1118,7 @@ function AppShell() {
   };
 
   useEffect(() => {
-    document.title = "THE MAZE RUNNER | Enter the World";
+    document.title = "MAZE RUNNER | Created by NITIN DEVKAR";
   }, [location.pathname]);
 
   return (
@@ -898,7 +1148,7 @@ function AppShell() {
           <Route
             key={world.path}
             path={`/${world.path}`}
-            element={<WorldPage world={world} />}
+            element={<WorldPage key={world.path} world={world} />}
           />
         ))}
 
@@ -908,6 +1158,7 @@ function AppShell() {
           path="/locations"
           element={
             <CollectionPage
+              key="locations"
               folder="locations"
               title="The Locations"
               eyebrow="MAPS & PLACES"
@@ -920,6 +1171,7 @@ function AppShell() {
           path="/posters"
           element={
             <CollectionPage
+              key="posters"
               folder="posters"
               title="The Archives"
               eyebrow="THE COLLECTION"

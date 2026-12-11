@@ -2237,3 +2237,285 @@ body:has(.intro-screen) .music-control {
 .intro-prelude {
   background: #000 !important;
 }
+
+/* Brief Maze Runner story descriptions on every router/archive card. */
+.home-world-card {
+  height: 218px;
+}
+.home-card-copy {
+  gap: 5px;
+}
+.home-card-copy small {
+  color: #d0c9c7;
+}
+.home-card-description {
+  display: block;
+  max-width: 95%;
+  color: #d2ceca;
+  font:
+    400 0.58rem/1.45 Montserrat,
+    sans-serif;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 5px #000;
+}
+.home-character-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  position: relative;
+  z-index: 1;
+}
+.home-character-copy b {
+  color: #a7192d !important;
+}
+.tile-description {
+  position: absolute;
+  left: 22px;
+  right: 20px;
+  bottom: 65px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  color: #dedbd7;
+  font:
+    400 0.66rem/1.5 Montserrat,
+    sans-serif;
+  text-shadow: 0 1px 6px #000;
+}
+.tile-title {
+  bottom: 120px;
+}
+/* Character portraits do not have card descriptions, so keep each name
+   anchored near the bottom of its portrait instead of using the world-card offset. */
+.character-tile .tile-title {
+  bottom: 54px;
+}
+.tile-open {
+  bottom: 23px;
+}
+@media (max-width: 760px) {
+  .home-world-card {
+    height: 205px;
+  }
+  .home-card-description {
+    font-size: 0.55rem;
+  }
+  .tile-description {
+    left: 15px;
+    right: 15px;
+    bottom: 62px;
+    font-size: 0.6rem;
+  }
+  .tile-title {
+    left: 15px;
+    bottom: 116px;
+    font-size: 1rem;
+  }
+  .character-tile .tile-title {
+    left: 15px;
+    bottom: 54px;
+    font-size: 1rem;
+  }
+  .tile-open {
+    left: 15px;
+  }
+}
+
+/* =========================================
+   FINAL MAZE RUNNER CARD + IMAGE POLISH
+   ========================================= */
+.home-world-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.home-world-card {
+  height: 250px;
+  border-color: #858585;
+}
+.home-world-card img {
+  filter: brightness(0.94) contrast(1.1) saturate(1.08) !important;
+  object-position: center center;
+}
+.home-world-card:hover img {
+  filter: brightness(1.02) contrast(1.1) saturate(1.12) !important;
+}
+.home-card-copy {
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  gap: 5px;
+}
+.home-card-copy b {
+  font-size: 0.9rem;
+}
+.home-card-copy small {
+  font-size: 0.58rem;
+  line-height: 1.4;
+}
+.home-card-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  max-width: 100%;
+  color: #e0dcd7;
+  font-size: 0.59rem;
+  line-height: 1.48;
+}
+
+/* More readable story copy on each non-character archive tile. */
+.image-tile {
+  height: 410px;
+}
+.image-tile img {
+  filter: brightness(1) contrast(1.1) saturate(1.08) !important;
+  object-position: center center;
+}
+.image-tile:hover img {
+  filter: brightness(1.06) contrast(1.1) saturate(1.12) !important;
+}
+.tile-title {
+  bottom: 145px;
+}
+.tile-description {
+  bottom: 62px;
+  -webkit-line-clamp: 4;
+  font-size: 0.64rem;
+  line-height: 1.45;
+}
+.character-tile {
+  height: 390px;
+}
+.character-tile .tile-title {
+  bottom: 54px;
+}
+
+/* Keep hero photography bright enough to read without washing out the mood. */
+.world-hero-image,
+.page-hero > img {
+  animation: mazeClearHeroDrift 24s ease-in-out infinite alternate !important;
+  filter: brightness(0.94) contrast(1.1) saturate(1.08) !important;
+}
+@keyframes mazeClearHeroDrift {
+  0% {
+    transform: scale(1);
+    filter: brightness(0.9) contrast(1.08) saturate(1.05);
+  }
+  100% {
+    transform: scale(1.08);
+    filter: brightness(0.98) contrast(1.1) saturate(1.1);
+  }
+}
+.home-cinematic-hero .home-background-image {
+  animation: mazeClearHomeDrift 25s ease-in-out infinite alternate !important;
+}
+@keyframes mazeClearHomeDrift {
+  0% {
+    transform: scale(1);
+    filter: brightness(0.82) contrast(1.08) saturate(1.05);
+  }
+  100% {
+    transform: scale(1.08);
+    filter: brightness(0.92) contrast(1.1) saturate(1.1);
+  }
+}
+
+/* Responsive layout for the longer router descriptions. */
+@media (max-width: 1150px) {
+  .home-world-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .home-world-card {
+    height: 245px;
+  }
+}
+@media (max-width: 760px) {
+  .home-world-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-world-card {
+    height: 230px;
+  }
+  .home-card-description {
+    font-size: 0.56rem;
+  }
+  .image-tile {
+    height: 400px;
+  }
+  .tile-title {
+    bottom: 145px;
+  }
+  .tile-description {
+    bottom: 62px;
+    font-size: 0.6rem;
+  }
+  .character-tile .tile-title {
+    bottom: 54px;
+  }
+}
+@media (max-width: 420px) {
+  .home-world-grid {
+    grid-template-columns: 1fr;
+  }
+  .home-world-card {
+    height: 220px;
+  }
+}
+
+/* Footer intentionally contains only the requested WCKD IS GOOD. line. */
+.site-footer {
+  min-height: 150px;
+  display: grid;
+  place-items: center;
+  padding: 55px 20px;
+  background: #000 !important;
+}
+.site-footer h2 {
+  margin: 0;
+  color: #123b55 !important;
+}
+
+/* =========================================================
+   ROUTER CARD IMAGE FIX
+   Fill every archive card edge-to-edge; remove contain-mode
+   letterboxing and keep titles aligned consistently.
+========================================================= */
+.image-gallery .image-tile,
+.image-gallery .character-tile {
+  position: relative;
+  overflow: hidden;
+  background: #080808 !important;
+}
+
+.image-gallery .image-tile > img,
+.image-gallery .character-tile > img {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center center;
+  background: transparent !important;
+}
+
+/* The card descriptions are hidden, so titles sit near the bottom
+   instead of leaving an empty description-sized gap above VIEW FRAME. */
+.image-gallery .image-tile .tile-title {
+  bottom: 54px !important;
+}
+
+.image-gallery .character-tile .tile-title {
+  bottom: 54px !important;
+}
+
+/* Keep the image treatment consistent on every route. */
+.image-gallery .image-tile > img {
+  filter: brightness(0.96) contrast(1.08) saturate(1.08) !important;
+}
+
+.image-gallery .image-tile:hover > img {
+  filter: brightness(1.04) contrast(1.08) saturate(1.12) !important;
+}
